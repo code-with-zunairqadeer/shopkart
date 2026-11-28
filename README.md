@@ -39,6 +39,34 @@ Cash on Delivery available, free delivery over Rs. 2,000.
 
 Open `index.html` in any browser. No build step, no framework, no server needed.
 
+## Deep links (shareable states)
+
+The app reads the URL hash (or `?s=`) on load, so any screen state can be
+linked to directly — handy for sharing a product or a screenshot:
+
+| Link | Opens |
+|---|---|
+| `#product/1` | Product page (breadcrumbs) for Wireless Earbuds |
+| `#product/1/cart` | Same, with the item added to the cart |
+| `#categories` | Categories screen, all groups closed |
+| `#categories/Electronics` | Categories with Electronics selected |
+| `#search/watch` | Home filtered to “watch” |
+| `#search/zzz` | Home with the “No products found” state |
+| `#slide/2` | Home with carousel on slide 2 |
+| `#signup/weak` | Sign-up with a Weak password typed |
+| `#signup/strong` | Sign-up with a Strong password typed |
+| `#signup/error` | Sign-up submitted with a bad email |
+| `#signup/success` | Sign-up success screen |
+| `#checkout/error` | Checkout submitted empty (inline errors) |
+| `#checkout/success` | Order success screen with order number |
+
+## Run the tests
+
+```bash
+cd test && npm install && node test.js            # 54 interaction tests
+node test-deeplinks.js                              # 23 deep-link tests
+```
+
 ## Files
 
 - `index.html` — the whole app (HTML + CSS + JS in one file)
